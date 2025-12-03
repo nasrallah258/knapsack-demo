@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>0/1 Knapsack Problem - Interactive Visualization</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎒 0/1 Knapsack Problem</h1>
+            <p class="subtitle">Interactive Dynamic Programming Visualization</p>
+        </header>
+
+        <!-- Explanation Section -->
+        <section class="explanation-section">
+            <h2>What is the Knapsack Problem?</h2>
+            <p>Given a set of items, each with a <span class="highlight-weight">weight (wᵢ)</span> and a <span class="highlight-value">value (vᵢ)</span>, 
+            determine which items to include in a knapsack so that the total weight is less than or equal to a given capacity 
+            and the total value is maximized.</p>
+            
+            <div class="formula-box">
+                <h3>Mathematical Formulation:</h3>
+                <div class="formula">
+                    <p><strong>Maximize:</strong> Σ vᵢ · xᵢ</p>
+                    <p><strong>Subject to:</strong> Σ wᵢ · xᵢ ≤ W</p>
+                    <p><strong>Where:</strong> xᵢ ∈ {0, 1} (decision variable)</p>
+                </div>
+                <ul class="formula-description">
+                    <li><span class="highlight-value">vᵢ</span> = value of item i</li>
+                    <li><span class="highlight-weight">wᵢ</span> = weight of item i</li>
+                    <li><span class="highlight-decision">xᵢ</span> = 1 if item is selected, 0 otherwise</li>
+                    <li><span class="highlight-capacity">W</span> = maximum capacity of knapsack</li>
+                </ul>
+            </div>
+
+            <div class="algorithm-box">
+                <h3>Dynamic Programming Approach:</h3>
+                <p>We build a 2D table DP[i][w] where:</p>
+                <div class="formula">
+                    <p>DP[i][w] = maximum value using first i items with capacity w</p>
+                    <br>
+                    <p><strong>Recurrence:</strong></p>
+                    <p>DP[i][w] = max(DP[i-1][w], DP[i-1][w-wᵢ] + vᵢ)</p>
+                </div>
+                <p class="time-complexity">Time Complexity: <strong>O(n · W)</strong></p>
+            </div>
+        </section>
+
+        <!-- Input Section -->
+        <section class="input-section">
+            <h2>Configure Your Knapsack</h2>
+            
+            <div class="capacity-input">
+                <label for="capacity">Knapsack Capacity (<span class="highlight-capacity">W</span>):</label>
+                <input type="number" id="capacity" value="10" min="1" max="100">
+            </div>
+
+            <div class="items-container">
+                <h3>Items</h3>
+                <div class="add-item-form">
+                    <input type="text" id="itemName" placeholder="Item name" value="Item">
+                    <input type="number" id="itemValue" placeholder="Value (vᵢ)" min="1" value="10">
+                    <input type="number" id="itemWeight" placeholder="Weight (wᵢ)" min="1" value="2">
+                    <button id="addItemBtn" class="btn-primary">+ Add Item</button>
+                </div>
+
+                <table id="itemsTable">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th class="highlight-value">Value (vᵢ)</th>
+                            <th class="highlight-weight">Weight (wᵢ)</th>
+                            <th>Value/Weight</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="itemsTableBody">
+                        <!-- Items will be added here dynamically -->
+                    </tbody>
+                </table>
+
+                <div class="action-buttons">
+                    <button id="solveBtn" class="btn-solve">🚀 Solve Knapsack</button>
+                    <button id="resetBtn" class="btn-secondary">🔄 Reset</button>
+                    <button id="loadExampleBtn" class="btn-secondary">📝 Load Example</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visualization Section -->
+        <section class="visualization-section" id="visualizationSection" style="display: none;">
+            <h2>Step-by-Step DP Visualization</h2>
+            
+            <div class="controls">
+                <button id="playBtn" class="btn-control">▶️ Play</button>
+                <button id="pauseBtn" class="btn-control" disabled>⏸️ Pause</button>
+                <button id="stepBtn" class="btn-control">⏭️ Step</button>
+                <button id="resetVizBtn" class="btn-control">🔄 Reset Viz</button>
+                <div class="speed-control">
+                    <label for="speedSlider">Speed:</label>
+                    <input type="range" id="speedSlider" min="100" max="2000" value="800" step="100">
+                    <span id="speedLabel">800ms</span>
+                </div>
+            </div>
+
+            <div class="current-step" id="currentStep">
+                Ready to start...
+            </div>
+
+            <div class="dp-grid-container">
+                <div id="dpGrid"></div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <h2>✨ Solution</h2>
+            
+            <div class="results-grid">
+                <div class="result-card">
+                    <h3>Optimal Value</h3>
+                    <div class="result-value" id="optimalValue">0</div>
+                </div>
+                
+                <div class="result-card">
+                    <h3>Total Weight</h3>
+                    <div class="result-value" id="totalWeight">0</div>
+                </div>
+                
+                <div class="result-card full-width">
+                    <h3>Selected Items</h3>
+                    <div id="selectedItems" class="selected-items-list">
+                        <!-- Selected items will be shown here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="decision-variables">
+                <h3>Decision Variables (<span class="highlight-decision">xᵢ</span>)</h3>
+                <div id="decisionVariables" class="decision-grid">
+                    <!-- Decision variables will be shown here -->
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Created with ❤️ for Complexity applied to Operations Research </p>
+            <p class="footer-note">This visualization is a simple demo </p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
