@@ -1,0 +1,4 @@
+Algorithm,Avg Time (s),Std Time (s),Avg Memory (MB),Avg Value,Min Size Tested,Max Size Tested,Num Instances,Avg Quality Gap (%)
+Dynamic Programming (Exact),6.4138,11.9886,19.7095,7822.5,25,500,4,
+Ant Colony Optimization,22.4045,37.9006,0.0666,7763.0,25,500,4,0.5472
+Genetic Algorithm (Metaheuristic),0.6405,0.6319,0.1974,2315.5,25,500,4,36.531

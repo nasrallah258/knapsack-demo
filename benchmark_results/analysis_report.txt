@@ -1,0 +1,115 @@
+================================================================================
+KNAPSACK ALGORITHM BENCHMARK - COMPREHENSIVE ANALYSIS REPORT
+================================================================================
+Generated: 2025-12-18 16:08:07
+
+================================================================================
+1. SUMMARY TABLE
+================================================================================
+                        Algorithm  Avg Time (s)  Std Time (s)  Avg Memory (MB)  Avg Value  Min Size Tested  Max Size Tested  Num Instances  Avg Quality Gap (%)
+      Dynamic Programming (Exact)        6.4138       11.9886          19.7095     7822.5               25              500              4                  NaN
+          Ant Colony Optimization       22.4045       37.9006           0.0666     7763.0               25              500              4               0.5472
+Genetic Algorithm (Metaheuristic)        0.6405        0.6319           0.1974     2315.5               25              500              4              36.5310
+
+================================================================================
+2. EFFICIENCY ANALYSIS
+================================================================================
+
+Question: Which algorithm is most efficient for large instances?
+
+SMALL Scale:
+  Fastest: Dynamic Programming (Exact)
+  Avg Time: 0.005888 seconds
+  Most Memory Efficient: Ant Colony Optimization
+  Avg Memory: 0.0157 MB
+
+MEDIUM Scale:
+  Fastest: Genetic Algorithm (Metaheuristic)
+  Avg Time: 0.422445 seconds
+  Most Memory Efficient: Ant Colony Optimization
+  Avg Memory: 0.0400 MB
+
+LARGE Scale:
+  Fastest: Genetic Algorithm (Metaheuristic)
+  Avg Time: 1.562196 seconds
+  Most Memory Efficient: Ant Colony Optimization
+  Avg Memory: 0.1707 MB
+
+================================================================================
+3. SCALABILITY ANALYSIS
+================================================================================
+
+Question: At what point does DP become too slow/memory-intensive?
+
+Dynamic Programming (Exact):
+  Max Tested Size: 500 items
+  Max Execution Time: 24.3850 seconds
+  Max Memory Usage: 65.82 MB
+  Avg Time Growth Rate: 23.09x per size increase
+  Avg Memory Growth Rate: 9.67x per size increase
+  Threshold (1 sec): n=200
+  Practical for Large Scale: False
+
+Ant Colony Optimization:
+  Max Tested Size: 500 items
+  Max Execution Time: 79.0444 seconds
+  Max Memory Usage: 0.17 MB
+  Avg Time Growth Rate: 21.99x per size increase
+  Avg Memory Growth Rate: 2.31x per size increase
+  Threshold (1 sec): n=100
+  Practical for Large Scale: False
+
+Genetic Algorithm (Metaheuristic):
+  Max Tested Size: 500 items
+  Max Execution Time: 1.5622 seconds
+  Max Memory Usage: 0.36 MB
+  Avg Time Growth Rate: 2.24x per size increase
+  Avg Memory Growth Rate: 2.00x per size increase
+  Threshold (1 sec): n=500
+  Practical for Large Scale: False
+
+================================================================================
+4. SOLUTION QUALITY ANALYSIS
+================================================================================
+
+Question: What is the average quality loss of heuristics vs optimal?
+
+Ant Colony Optimization:
+  Average Gap: 0.55%
+  Std Dev Gap: 0.42%
+  Min Gap: 0.00%
+  Max Gap: 1.01%
+  Speedup vs DP: 0.3x faster
+
+Genetic Algorithm (Metaheuristic):
+  Average Gap: 36.53%
+  Std Dev Gap: 44.28%
+  Min Gap: 6.10%
+  Max Gap: 100.00%
+  Speedup vs DP: 10.0x faster
+
+
+Gap by Scale:
+  SMALL: 3.39% average gap
+  MEDIUM: 10.13% average gap
+  LARGE: 50.50% average gap
+
+================================================================================
+5. RECOMMENDATIONS
+================================================================================
+
+🎯 For large instances (n≥1000): Use **Genetic Algorithm (Metaheuristic)** (avg time: 1.5622s)
+🎯 For small instances (n≤50): Use **Dynamic Programming** for guaranteed optimal solution
+⚠️ Dynamic Programming becomes slow (>1s) at n≥200
+✅ **Ant Colony Optimization** provides excellent quality (avg gap: 0.55%) with 0.3x speedup vs DP
+⚠️ **Genetic Algorithm (Metaheuristic)** has significant quality loss (avg gap: 36.53%) despite 10.0x speedup
+
+📋 **General Guidelines:**
+  • Use DP for n < 500 when optimal solution is required
+  • Use Greedy for n > 1000 when speed is critical and ~10% gap is acceptable
+  • Use Genetic Algorithm for n > 500 when better quality than Greedy is needed
+  • Consider problem-specific constraints (time limits, memory limits) in production
+
+================================================================================
+END OF REPORT
+================================================================================

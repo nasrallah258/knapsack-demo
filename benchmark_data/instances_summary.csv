@@ -1,0 +1,5 @@
+Instance ID,Scale,N Items,Capacity,Total Weight,Total Value,Avg Value/Weight
+small_n25,small,25,250,569,1498,4.61
+medium_n100,medium,100,1000,2519,5160,3.93
+medium_n200,medium,200,2000,5060,10631,4.09
+large_n500,large,500,5000,12241,26902,4.80

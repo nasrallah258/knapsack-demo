@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knapsack Benchmarking Results</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #f9fafb;
+            border-bottom: 2px solid #e5e7eb;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            padding: 20px 30px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #6b7280;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-tab:hover {
+            background: #f3f4f6;
+            color: #667eea;
+        }
+
+        .nav-tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+            background: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 40px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .status-message {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+
+        .status-message.success {
+            background: #d1fae5;
+            border-left-color: #10b981;
+        }
+
+        .status-message.error {
+            background: #fee2e2;
+            border-left-color: #ef4444;
+        }
+
+        .plot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .plot-card {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .plot-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .plot-card img {
+            width: 100%;
+            border-radius: 8px;
+            background: white;
+            padding: 10px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            font-size: 1em;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+
+        .report-section {
+            background: #f9fafb;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            white-space: pre-wrap;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 1.1em;
+            line-height: 1.8;
+            overflow-x: auto;
+            color: #1f2937;
+            font-weight: 500;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: #6b7280;
+        }
+
+        .loading-spinner {
+            border: 4px solid #f3f4f6;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .action-bar {
+            background: #f9fafb;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .metric-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+            margin-top: 10px;
+        }
+
+        .metric-label {
+            color: #6b7280;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Knapsack Algorithm Benchmarking Results</h1>
+            <p>Complete Performance Analysis & Visualization</p>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('overview')">📋 Overview</button>
+            <button class="nav-tab" onclick="showTab('plots')">📈 Visualizations</button>
+            <button class="nav-tab" onclick="showTab('data')">📊 Data Table</button>
+            <button class="nav-tab" onclick="showTab('report')">📄 Analysis Report</button>
+            <button class="nav-tab" onclick="showTab('run')">🚀 Run Benchmark</button>
+        </div>
+
+        <!-- Overview Tab -->
+        <div id="overview" class="tab-content active">
+            <h2>Benchmark Overview</h2>
+            
+            <div class="action-bar">
+                <button class="btn btn-primary" onclick="loadResults()">🔄 Refresh Results</button>
+                <button class="btn btn-secondary" onclick="showTab('run')">▶️ Run New Benchmark</button>
+            </div>
+
+            <div id="overview-status"></div>
+
+            <div id="metrics-grid" style="display: none; margin: 20px 0;">
+                <h3>Quick Statistics</h3>
+                <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px;">
+                    <div class="metric-card">
+                        <div class="metric-label">Total Algorithms</div>
+                        <div class="metric-value" id="total-algorithms">-</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Instances Tested</div>
+                        <div class="metric-value" id="total-instances">-</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Total Runs</div>
+                        <div class="metric-value" id="total-runs">-</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Fastest Algorithm</div>
+                        <div class="metric-value" id="fastest-algo" style="font-size: 1.2em;">-</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Plots Tab -->
+        <div id="plots" class="tab-content">
+            <h2>Performance Visualizations</h2>
+            <div id="plots-container">
+                <div class="loading">
+                    <div class="loading-spinner"></div>
+                    <p>Loading visualizations...</p>
+                    <p style="font-size: 0.9em; margin-top: 10px;">Run the benchmark first to generate plots</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Tab -->
+        <div id="data" class="tab-content">
+            <h2>Benchmark Data</h2>
+            <div class="action-bar">
+                <button class="btn btn-secondary" onclick="downloadCSV()">💾 Download CSV</button>
+            </div>
+            <div id="data-table-container">
+                <div class="loading">
+                    <div class="loading-spinner"></div>
+                    <p>Loading data...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Report Tab -->
+        <div id="report" class="tab-content">
+            <h2>Analysis Report</h2>
+            <div id="report-container">
+                <div class="loading">
+                    <div class="loading-spinner"></div>
+                    <p>Loading report...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Run Tab -->
+        <div id="run" class="tab-content">
+            <h2>Run Benchmark</h2>
+            
+            <div class="status-message">
+                <h3>⚠️ Run from Command Line</h3>
+                <p>To run the benchmark, open a terminal in the project folder and execute:</p>
+                <div style="background: white; padding: 15px; margin-top: 15px; border-radius: 5px; font-family: monospace;">
+                    python run_full_benchmark.py
+                </div>
+                <p style="margin-top: 15px;">Or on Windows, double-click: <strong>RUN_BENCHMARK.bat</strong></p>
+            </div>
+
+            <h3>What Gets Generated:</h3>
+            <ul style="margin: 20px 0; line-height: 2;">
+                <li>✅ 8 benchmark datasets (small, medium, large)</li>
+                <li>✅ Performance metrics for 3+ algorithms</li>
+                <li>✅ 6 visualization plots</li>
+                <li>✅ Comprehensive analysis report</li>
+                <li>✅ CSV data export</li>
+            </ul>
+
+            <h3>Estimated Time:</h3>
+            <p style="margin: 10px 0;">2-5 minutes depending on your system</p>
+
+            <div style="margin-top: 30px;">
+                <button class="btn btn-primary" onclick="openTerminal()">🖥️ Instructions to Run</button>
+                <button class="btn btn-secondary" onclick="loadResults()">🔄 Check for Results</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+
+            // Load content when tab is opened
+            if (tabName === 'plots') loadPlots();
+            if (tabName === 'data') loadData();
+            if (tabName === 'report') loadReport();
+            if (tabName === 'overview') loadResults();
+        }
+
+        // Load results
+        async function loadResults() {
+            const statusDiv = document.getElementById('overview-status');
+            
+            try {
+                const response = await fetch('benchmark_results/latest_results.csv');
+                
+                if (response.ok) {
+                    const csvText = await response.text();
+                    const lines = csvText.trim().split('\n');
+                    const dataRows = lines.slice(1);
+                    
+                    statusDiv.innerHTML = `
+                        <div class="status-message success">
+                            <h3>✅ Results Found!</h3>
+                            <p>Latest benchmark results loaded successfully.</p>
+                            <p>Total records: <strong>${dataRows.length}</strong></p>
+                        </div>
+                    `;
+                    
+                    // Parse and show metrics
+                    parseMetrics(csvText);
+                    document.getElementById('metrics-grid').style.display = 'block';
+                    
+                } else {
+                    throw new Error('Results not found');
+                }
+            } catch (error) {
+                statusDiv.innerHTML = `
+                    <div class="status-message">
+                        <h3>⚠️ No Results Found</h3>
+                        <p>Benchmark has not been run yet.</p>
+                        <p>Click "Run Benchmark" tab to get started.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function parseMetrics(csvText) {
+            const lines = csvText.trim().split('\n');
+            const headers = lines[0].split(',');
+            const dataRows = lines.slice(1).map(line => {
+                const values = line.split(',');
+                const obj = {};
+                headers.forEach((header, i) => {
+                    obj[header] = values[i];
+                });
+                return obj;
+            });
+
+            const algorithms = [...new Set(dataRows.map(r => r.algorithm))];
+            const instances = [...new Set(dataRows.map(r => r.instance_id))];
+            
+            // Find fastest algorithm
+            const avgTimes = {};
+            algorithms.forEach(algo => {
+                const algoRows = dataRows.filter(r => r.algorithm === algo && r.status === 'success');
+                if (algoRows.length > 0) {
+                    const times = algoRows.map(r => parseFloat(r.execution_time)).filter(t => !isNaN(t));
+                    avgTimes[algo] = times.reduce((a, b) => a + b, 0) / times.length;
+                }
+            });
+            
+            const fastest = Object.keys(avgTimes).reduce((a, b) => 
+                avgTimes[a] < avgTimes[b] ? a : b
+            );
+
+            document.getElementById('total-algorithms').textContent = algorithms.length;
+            document.getElementById('total-instances').textContent = instances.length;
+            document.getElementById('total-runs').textContent = dataRows.length;
+            document.getElementById('fastest-algo').textContent = fastest.split(' ')[0];
+        }
+
+        // Load plots
+        async function loadPlots() {
+            const container = document.getElementById('plots-container');
+            
+            const plots = [
+                { file: 'execution_time_vs_size.png', title: 'Execution Time vs Data Size' },
+                { file: 'memory_usage_vs_size.png', title: 'Memory Usage vs Data Size' },
+                { file: 'solution_quality_comparison.png', title: 'Solution Quality Comparison' },
+                { file: 'quality_gap_heatmap.png', title: 'Quality Gap Heatmap' },
+                { file: 'performance_tradeoff.png', title: 'Performance Tradeoff' },
+                { file: 'algorithm_comparison_radar.png', title: 'Algorithm Comparison Radar' }
+            ];
+
+            let html = '<div class="plot-grid">';
+            
+            for (const plot of plots) {
+                const exists = await checkFileExists(`benchmark_results/plots/${plot.file}`);
+                if (exists) {
+                    html += `
+                        <div class="plot-card">
+                            <h3>${plot.title}</h3>
+                            <img src="benchmark_results/plots/${plot.file}" alt="${plot.title}">
+                        </div>
+                    `;
+                }
+            }
+            
+            html += '</div>';
+            
+            if (!html.includes('<img')) {
+                container.innerHTML = `
+                    <div class="status-message">
+                        <h3>📊 No Plots Available</h3>
+                        <p>Run the benchmark to generate visualization plots.</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = html;
+            }
+        }
+
+        // Load data table
+        async function loadData() {
+            const container = document.getElementById('data-table-container');
+            
+            try {
+                const response = await fetch('benchmark_results/latest_results.csv');
+                const csvText = await response.text();
+                
+                const lines = csvText.trim().split('\n');
+                const headers = lines[0].split(',');
+                const dataRows = lines.slice(1);
+                
+                let html = '<table><thead><tr>';
+                headers.forEach(header => {
+                    html += `<th>${header}</th>`;
+                });
+                html += '</tr></thead><tbody>';
+                
+                dataRows.slice(0, 50).forEach(row => {
+                    html += '<tr>';
+                    row.split(',').forEach(cell => {
+                        html += `<td>${cell}</td>`;
+                    });
+                    html += '</tr>';
+                });
+                
+                html += '</tbody></table>';
+                
+                if (dataRows.length > 50) {
+                    html += `<p style="margin-top: 20px; color: #6b7280;">Showing first 50 of ${dataRows.length} rows. Download CSV for complete data.</p>`;
+                }
+                
+                container.innerHTML = html;
+            } catch (error) {
+                container.innerHTML = `
+                    <div class="status-message">
+                        <h3>⚠️ No Data Available</h3>
+                        <p>Run the benchmark first to generate data.</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Load report
+        async function loadReport() {
+            const container = document.getElementById('report-container');
+            
+            try {
+                const response = await fetch('benchmark_results/analysis_report.txt');
+                const reportText = await response.text();
+                
+                container.innerHTML = `<div class="report-section">${reportText}</div>`;
+            } catch (error) {
+                container.innerHTML = `
+                    <div class="status-message">
+                        <h3>⚠️ No Report Available</h3>
+                        <p>Run the benchmark first to generate the analysis report.</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Helper functions
+        async function checkFileExists(url) {
+            try {
+                const response = await fetch(url, { method: 'HEAD' });
+                return response.ok;
+            } catch {
+                return false;
+            }
+        }
+
+        function downloadCSV() {
+            window.location.href = 'benchmark_results/latest_results.csv';
+        }
+
+        function openTerminal() {
+            alert('To run the benchmark:\n\n1. Open Terminal/Command Prompt\n2. Navigate to project folder\n3. Run: python run_full_benchmark.py\n\nOr double-click: RUN_BENCHMARK.bat (Windows)');
+        }
+
+        // Load results on page load
+        window.addEventListener('load', () => {
+            loadResults();
+        });
+    </script>
+</body>
+</html>
